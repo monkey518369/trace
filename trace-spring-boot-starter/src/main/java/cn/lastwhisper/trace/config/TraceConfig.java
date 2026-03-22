@@ -7,7 +7,6 @@ import cn.lastwhisper.trace.model.Node;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import java.util.Map;
 import java.util.concurrent.*;
 
 /**
@@ -16,7 +15,7 @@ import java.util.concurrent.*;
  * @date 2020/4/10
  */
 @Configuration
-public class DefaultConfig {
+public class TraceConfig {
 
     /**
      * 单线程池

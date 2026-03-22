@@ -15,15 +15,16 @@ import java.util.Optional;
  * @author lastwhisper
  * @date 2020/2/17
  */
-@Deprecated
-//@Aspect
-//@Component
+//@Deprecated
+@Aspect
+@Component
 public class CollectorAspect {
 
     @Autowired(required = false)
     private Collector collector;
 
-    @Pointcut("(execution(public * com.example.demo..*(..)) || @annotation(cn.lastwhisper.trace.aspect.annotation.Include)) && !@annotation(cn.lastwhisper.trace.aspect.annotation.Exclude)")
+    @Pointcut("(execution(public * com.starwonder.finshare..*(..)) || @annotation(cn.lastwhisper.trace.aspect"
+            + ".annotation.Include)) && !@annotation(cn.lastwhisper.trace.aspect.annotation.Exclude)")
     public void matchCondition() {
 
     }

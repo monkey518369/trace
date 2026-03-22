@@ -93,8 +93,12 @@ public class GenerateAspectProcessor extends AbstractProcessor {
                 "@Component\n" +
                 "public class CollectorAspect {\n" +
                 "\n" +
-                "    @Autowired\n" +
-                "    private Collector collector;\n" +
+                "    private final Collector collector;\n" +
+                "\n" +
+                "    @Autowired(required = true) \n" +
+                "    public CollectorAspect(Collector collector) { \n" +
+                "       this.collector = collector; \n" +
+                "    } \n" +
                 "\n" +
                 "    @Pointcut(\"(" + set.get(1) + " || @annotation(cn.lastwhisper.trace.aspect.annotation.Include)) && !@annotation(cn.lastwhisper.trace.aspect.annotation.Exclude)\")\n" +
                 "    public void matchCondition() {}\n" +
@@ -126,8 +130,7 @@ public class GenerateAspectProcessor extends AbstractProcessor {
         //拿到编译器
         JavaCompiler complier = ToolProvider.getSystemJavaCompiler();
         //文件管理者
-        StandardJavaFileManager fileMgr =
-                complier.getStandardFileManager(null, null, null);
+        StandardJavaFileManager fileMgr = complier.getStandardFileManager(null, null, null);
         //获取文件
         Iterable units = fileMgr.getJavaFileObjects(path);
         //编译任务
@@ -135,6 +138,15 @@ public class GenerateAspectProcessor extends AbstractProcessor {
         //进行编译
         t.call();
         fileMgr.close();
+    }
+
+    public static void main(String[] args) {
+        try {
+            GenerateAspectProcessor processor = new GenerateAspectProcessor();
+            processor.compile("d:/CollectorAspect.java");
+        }catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 
     /**
